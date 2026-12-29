@@ -2,14 +2,27 @@ services:
   kaushalkatha:
     build: .
     ports:
-      - "3000:5000"
+      - "3000:5000"          # open http://localhost:3000
     environment:
-      HOST: 0.0.0.0
-      PORT: "5000"
       FLASK_DEBUG: "0"
-      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      SECRET_KEY: ${SECRET_KEY:-}            # empty = generated once into ./instance/secret_key
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-1}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}     # set to 1 when served over HTTPS
+      APP_BASE_URL: ${APP_BASE_URL:-}        # required when SMTP_HOST is set, e.g. https://kaushalkatha.example.com
+      SMTP_HOST: ${SMTP_HOST:-}              # empty = emails are saved to ./instance/outbox instead of sent
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      REQUIRE_VERIFIED_EMAIL: ${REQUIRE_VERIFIED_EMAIL:-}
+      # Optional local AI. Leave unset to run without it.
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:4b}
       OLLAMA_TIMEOUT: ${OLLAMA_TIMEOUT:-45}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./instance:/app/instance
     restart: unless-stopped

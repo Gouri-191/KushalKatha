@@ -2,124 +2,465 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f6f3ed">
-  <meta name="description" content="Preserve and pass on the knowledge behind every craft.">
-  <title>KaushalKatha</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf6ee">
+  <meta name="description" content="KaushalKatha preserves traditional craft knowledge in the artisan's own voice, in Hindi, Marathi and English.">
+  <title>KaushalKatha · Keep every craft alive</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23a8482a'/%3E%3Cpath d='M22 20h20c3 8 3 16-2 24-2 3-14 3-16 0-5-8-5-16-2-24z' fill='%23fbf6ee'/%3E%3Crect x='24' y='15' width='16' height='5' rx='2.5' fill='%23e3a33b'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <aside class="sidebar">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Icon set (stroke icons drawn for this project) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></symbol>
+    <symbol id="i-ask" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 10a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.7-.9 1.4M12 16.5v.01"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3 8 7.5 9.5 4.5-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7c2 0 3.7.6 5.1 1.5M22 12s-3.5 7-10 7c-2 0-3.7-.6-5.1-1.5"/><path d="M3 3l18 18"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4.5M12 17v.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v7M14 11V6a1.5 1.5 0 0 1 3 0v8.5a6.5 6.5 0 0 1-6.5 6.5H11a6 6 0 0 1-5-2.7L3.5 14.5a1.5 1.5 0 0 1 2.5-1.7L8 15"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============================ TOP BAR ============================ -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
     <a class="brand" href="#home" aria-label="KaushalKatha home">
-      <span class="mark">क</span>
-      <span><b>KaushalKatha</b><small>THE LIVING CRAFT ARCHIVE</small></span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 22h20c3 8 3 16-2 24-2 3-14 3-16 0-5-8-5-16-2-24z"/><rect x="24" y="16" width="16" height="6" rx="3" class="rim"/></svg></span>
+      <span class="brand-text"><b>KaushalKatha</b><small>कौशल कथा</small></span>
     </a>
-    <p class="side-label">YOUR WORKSPACE</p>
-    <button class="nav active" data-view="home">⌂ <span>Overview</span></button>
-    <button class="nav" data-view="capture">◉ <span>Capture knowledge</span></button>
-    <button class="nav" data-view="library">▤ <span>Knowledge library</span></button>
-    <button class="nav" data-view="learn">✳ <span>Learn from masters</span></button>
-    <div class="sidebar-note"><b>Every craft carries a world.</b><p>Preserve the hands, stories and wisdom behind it.</p></div>
-  </aside>
-
-  <main class="main">
-    <header>
-      <span>Workspace <span class="crumb-separator">/</span> <b id="crumb">Overview</b></span>
-      <span class="status"><i>●</i><span id="backend">Connecting…</span><button id="wisprTop">Wispr Flow guide</button></span>
-    </header>
-
-    <section class="view active" id="home">
-      <div class="hero">
-        <div>
-          <small>A HOME FOR HUMAN KNOW-HOW</small>
-          <h1>Knowledge lives in people.<br><em>Let's keep it alive.</em></h1>
-          <p>Capture the wisdom behind every craft, validate it with its master, and pass it on to the next generation.</p>
-          <button class="primary" data-go="capture">＋ Preserve a skill</button>
-          <button class="text" data-go="library">Explore the archive ↗</button>
-        </div>
-        <div class="pottery" aria-label="Illustration of a handmade clay pot" role="img">
-          <div class="pot"></div><small>TRADITIONAL POTTERY · 01 / 05</small>
+    <nav class="mainnav" aria-label="Main">
+      <a class="navlink" href="#home" data-view="home">Home</a>
+      <a class="navlink" href="#library" data-view="library">Library</a>
+      <a class="navlink" href="#learn" data-view="learn">Ask a master</a>
+      <a class="navlink" href="#capture" data-view="capture">Share your craft</a>
+    </nav>
+    <div class="topbar-right">
+      <div id="guestActions" class="guest-actions">
+        <a class="btn btn-ghost" href="#signin" id="signInBtn">Sign in</a>
+        <a class="btn btn-primary btn-sm" href="#signup" id="signUpBtn">Get started</a>
+      </div>
+      <div id="userMenu" class="user-menu" hidden>
+        <button id="userBtn" class="user-btn" aria-haspopup="menu" aria-expanded="false">
+          <span class="avatar" id="userAvatar" aria-hidden="true">?</span>
+          <span class="user-name" id="userName"></span>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="dropdown" id="userDropdown" role="menu" hidden>
+          <a role="menuitem" href="#account"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>My account</a>
+          <a role="menuitem" href="#admin" id="navAdmin" hidden><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Moderation</a>
+          <button role="menuitem" id="signOut" type="button"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>Sign out</button>
         </div>
       </div>
-      <div class="section"><small>YOUR KNOWLEDGE SPACE</small><h2>A little wisdom goes a long way.</h2></div>
-      <div class="stats">
-        <article><small>APPROVED GUIDES</small><b id="guideCount">0</b><p>Ready for learners</p></article>
-        <article><small>CRAFT CATEGORIES</small><b>05</b><p>Pottery, weaving, wood & more</p></article>
-        <article><small>KNOWLEDGE STATUS</small><b>Expert-led</b><p>Artisan approval comes first</p></article>
+    </div>
+  </div>
+</header>
+
+<div class="notice" id="verifyBanner" role="status" hidden>
+  <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+  <p id="verifyText"></p>
+  <button class="btn btn-ghost btn-sm" id="resendBtn" type="button">Resend email</button>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============================ HOME ============================ -->
+  <section class="view active" id="home">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Preserving knowledge, one voice at a time</span>
+        <h1>Every craft carries a story. <span class="accent">Keep it alive.</span></h1>
+        <p class="lead">KaushalKatha helps master artisans record what they know in their own voice, in Hindi, Marathi or English, and turns it into guides the next generation can truly learn from.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#capture" id="ctaShare">Share your craft <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="btn btn-secondary btn-lg" href="#library">Explore the library</a>
+        </div>
+        <ul class="trust">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private until you approve</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Hindi · Marathi · English</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No invented traditions</li>
+        </ul>
       </div>
-      <div class="section"><small>GET STARTED</small><h2>Choose your next step.</h2></div>
-      <div class="tiles">
-        <button data-go="capture"><b>◉ Record a master ↗</b><p>Capture a craft, technique or hard-earned lesson.</p></button>
-        <button data-go="library"><b>▤ Browse knowledge ↗</b><p>Explore skills reviewed and approved by artisans.</p></button>
-        <button data-go="learn"><b>✳ Ask a master ↗</b><p>Learn from documented experience, not guesswork.</p></button>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 420" class="pot-art">
+          <circle cx="210" cy="210" r="196" class="art-disc"/>
+          <circle cx="210" cy="210" r="196" class="art-ring"/>
+          <g class="art-dots"><circle cx="86" cy="118" r="5"/><circle cx="338" cy="92" r="4"/><circle cx="352" cy="262" r="6"/><circle cx="72" cy="270" r="4"/><circle cx="296" cy="352" r="4"/></g>
+          <path class="art-sprig" d="M92 330c12-30 34-46 62-52M104 306c-10-4-18-12-20-24 12 0 22 6 28 16M120 292c-8-8-10-20-6-30 10 6 14 16 14 28"/>
+          <ellipse cx="210" cy="338" rx="104" ry="18" class="art-shadow"/>
+          <path class="pot-body" d="M138 168c-18 46-16 104 18 150 10 14 34 20 54 20s44-6 54-20c34-46 36-104 18-150z"/>
+          <path class="pot-band-a" d="M143 200h134c1 12 1 24-1 36H144c-2-12-2-24-1-36z"/>
+          <path class="pot-band-b" d="M152 262h116c-2 12-5 22-10 32H162c-5-10-8-20-10-32z"/>
+          <g class="pot-motif"><path d="M168 218l12-10 12 10-12 10z"/><path d="M204 218l12-10 12 10-12 10z"/><path d="M228 218l12-10 12 10-12 10z"/></g>
+          <ellipse cx="210" cy="168" rx="78" ry="14" class="pot-lip"/>
+          <ellipse cx="210" cy="166" rx="62" ry="9" class="pot-mouth"/>
+          <path class="pot-shine" d="M150 214c-4 26-2 52 8 78"/>
+        </svg>
+        <div class="hero-badge"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><div><b>Speak naturally</b><span>We organise it with you</span></div></div>
+        <div class="hero-badge hero-badge-2"><b id="guideCount">0</b><span>guides preserved</span></div>
       </div>
+    </div>
+
+    <section class="band" aria-labelledby="how-h">
+      <div class="section-head"><span class="eyebrow">How it works</span><h2 id="how-h">From spoken wisdom to a guide anyone can learn from</h2></div>
+      <ol class="steps">
+        <li><span class="step-ico"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></span><h3>Tell your story</h3><p>Speak or type about your craft in the language you think in. A recording is optional.</p></li>
+        <li><span class="step-ico"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg></span><h3>Answer a guided interview</h3><p>Questions adapt to what you say, so the details that live only in experience get captured.</p></li>
+        <li><span class="step-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><h3>Review and approve</h3><p>Edit anything. Nothing is shown to learners until you approve it, and you can withdraw it any time.</p></li>
+        <li><span class="step-ico"><svg class="icon" aria-hidden="true"><use href="#i-library"/></svg></span><h3>Learners explore</h3><p>Browse the library or ask a question. Answers come only from approved guides, with the artisan credited.</p></li>
+      </ol>
     </section>
 
-    <section class="view" id="capture">
-      <div class="intro"><small>ARTISAN STUDIO / NEW SESSION</small><h1>Let's preserve what<br><em>you know by heart.</em></h1><p>Speak in the language you're comfortable with. We'll help organise your knowledge without changing its meaning.</p></div>
-      <div class="layout">
-        <div class="panel">
-          <small>01 — YOUR STORY</small><h2>Start with the master.</h2>
-          <div class="fields">
-            <label>CRAFT<select id="craft"><option>Traditional pottery</option><option>Handloom weaving</option><option>Traditional carpentry</option><option>Metalworking</option><option>Other traditional skill</option></select></label>
-            <label>LANGUAGE<select id="language"><option value="hi-IN">Hindi</option><option value="mr-IN">Marathi</option><option value="en-IN">English</option></select></label>
-            <label>ARTISAN NAME<input id="artisan" placeholder="Name of the master artisan"></label>
-            <label>YEARS OF EXPERIENCE<input id="experience" type="number" placeholder="e.g. 30"></label>
+    <section class="principles" aria-label="Our principles">
+      <article class="card"><span class="step-ico soft"><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg></span><h3>Your voice, your rules</h3><p>You own what you share. Drafts are private, publishing needs your explicit approval, and withdrawing a guide also deletes its audio.</p></article>
+      <article class="card"><span class="step-ico soft"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>No invented traditions</h3><p>If something has not been documented by an artisan, KaushalKatha says so instead of guessing.</p></article>
+      <article class="card"><span class="step-ico soft"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span><h3>Built for local languages</h3><p>Interviews, follow-up questions and search work in Hindi, Marathi and English.</p></article>
+    </section>
+
+    <section class="cta-band">
+      <div><h2>Know a craft worth saving?</h2><p>It takes about fifteen minutes to record what you know. Start with a single story.</p></div>
+      <a class="btn btn-light btn-lg" href="#capture">Start recording <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </section>
+  </section>
+
+  <!-- ============================ CAPTURE ============================ -->
+  <section class="view" id="capture">
+    <div class="page-head"><span class="eyebrow">Share your craft</span><h1>Tell us what your hands know.</h1><p class="lead">A short story first, then a few guided questions. You stay in control of everything that gets published.</p></div>
+
+    <ol class="stepper" id="stepper" aria-label="Progress">
+      <li data-step="1" class="active"><span class="dot">1</span><span>Your story</span></li>
+      <li data-step="2"><span class="dot">2</span><span>Interview</span></li>
+      <li data-step="3"><span class="dot">3</span><span>Review</span></li>
+      <li data-step="4"><span class="dot">4</span><span>Published</span></li>
+    </ol>
+
+    <div class="card resume-card" id="resume" hidden>
+      <div><span class="eyebrow">Unfinished interview</span><h2>Welcome back</h2><p id="resumeText" class="muted"></p></div>
+      <div class="row"><button id="resumeBtn" class="btn btn-primary">Resume interview <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button><button id="resumeDiscard" class="btn btn-danger-ghost">Discard draft</button></div>
+    </div>
+
+    <div class="split">
+      <div class="split-main">
+        <div class="card" id="storyStep">
+          <h2 class="card-title">About you and your craft</h2>
+          <div class="form-grid">
+            <label class="field">Craft
+              <select id="craft"><option>Traditional pottery</option><option>Handloom weaving</option><option>Traditional carpentry</option><option>Metalworking</option><option>Other traditional skill</option></select>
+            </label>
+            <label class="field">Interview language
+              <select id="language"><option value="hi-IN">हिन्दी · Hindi</option><option value="mr-IN">मराठी · Marathi</option><option value="en-IN">English</option></select>
+              <small id="langNote" class="hint" hidden>The Marathi questions are a first draft. If any wording feels unnatural, please tell us so we can improve it.</small>
+            </label>
+            <label class="field">Name shown on your guides
+              <input id="artisan" autocomplete="name" placeholder="Leave empty to use your account name">
+            </label>
+            <label class="field">Years of experience
+              <input id="experience" inputmode="numeric" placeholder="e.g. 30">
+            </label>
           </div>
-          <label class="consent"><input id="consent" type="checkbox"> I consent to saving this session's transcript and, if recorded, its audio.</label>
-          <div class="rec">
-            <button id="record" aria-label="Start or stop audio recording">●</button>
-            <b id="recTitle">Your story starts with a voice.</b>
-            <p id="recHint">Record audio, or dictate directly into the transcript below.</p>
-            <small id="recState">● READY <span id="timer">00:00</span></small>
+
+          <h2 class="card-title">Your opening story</h2>
+          <div class="recorder">
+            <button id="record" class="rec-btn" type="button" aria-label="Start recording"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></button>
+            <div class="rec-text"><b id="recTitle">Press to record your story</b><span id="recHint">Speak naturally. You can correct the text afterwards.</span></div>
+            <div class="rec-meta"><span id="recState" class="pill">READY</span><span id="timer" class="timer">00:00</span></div>
           </div>
-          <div class="wispr"><span><b>Wispr Flow works in this field</b><small>Focus the box, activate Flow with your shortcut, and dictate. Interview answers save automatically as you speak.</small></span><button id="wisprInline">How it works</button></div>
-          <div class="field-head"><label class="field" for="transcript">SESSION TRANSCRIPT</label><button type="button" data-wispr-focus="transcript">Focus for Wispr Flow</button></div>
-          <textarea id="transcript" class="text-entry" rows="6" placeholder="Mujhe mitti ke bartan banane ka 30 saal ka experience hai..."></textarea>
-          <div class="row"><button id="listen" class="outline">▶ Listen</button><button id="extract" class="primary">Organise my knowledge →</button></div>
+          <label class="field">Transcript
+            <textarea id="transcript" rows="6" placeholder="Your story appears here as you speak, or type it. Mention what you make, how you learned it, and what makes your work different."></textarea>
+          </label>
+          <div class="row row-wrap">
+            <button id="listen" class="btn btn-ghost btn-sm" type="button"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>Hear it back</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-wispr-focus="transcript"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>Focus for Wispr Flow</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="wisprInline"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Dictation tips</button>
+          </div>
+          <label class="check"><input id="consent" type="checkbox"><span>I consent to saving this session's transcript and, if recorded, its audio. It stays private to me until I approve a guide.</span></label>
+          <div class="row"><button id="extract" class="btn btn-primary btn-lg">Start guided interview <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
         </div>
-        <aside class="side"><small>HOW IT WORKS</small><h2>From spoken wisdom to shared knowledge.</h2><ol><li><b>Tell your story</b><p>Explain your craft naturally.</p></li><li><b>Explore the details</b><p>Answer questions about judgement, materials and mistakes.</p></li><li><b>Review together</b><p>Correct the guide before approval.</p></li><li><b>Pass it forward</b><p>Learners explore only approved knowledge.</p></li></ol><p class="privacy">✳ Your knowledge, your say. You remain the source of truth.</p></aside>
+
+        <div class="card interview" id="questions" hidden>
+          <div class="q-head"><span id="qcount" class="pill pill-accent" aria-live="polite"></span><span id="qstatus" class="muted small"></span></div>
+          <div class="progress" aria-hidden="true"><i id="qprogress"></i></div>
+          <p id="question" class="question"></p>
+          <div class="row row-wrap q-tools">
+            <button type="button" id="hearQuestion" class="btn btn-ghost btn-sm"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>Hear question</button>
+            <label class="check check-inline"><input type="checkbox" id="readAloud"><span>Read each question aloud</span></label>
+          </div>
+          <label class="field">Your answer
+            <textarea id="answer" rows="6" placeholder="Answer in your own words. It saves as you type or speak."></textarea>
+          </label>
+          <p id="answerSaveState" class="save-state" role="status"></p>
+          <div class="row row-wrap q-actions">
+            <button id="back" class="btn btn-secondary" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Previous</button>
+            <button id="answerMic" class="btn btn-ghost"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>Speak answer</button>
+            <span class="grow"></span>
+            <button id="skip" class="btn btn-ghost">Skip</button>
+            <button id="saveAnswer" class="btn btn-primary">Save and continue <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </div>
+        </div>
+
+        <div class="card" id="review" hidden>
+          <h2 class="card-title">Review your guide</h2>
+          <p class="muted">This is what learners will read. Fix anything that is not right. Only add what you actually said or know.</p>
+          <label class="field">Title<input id="title"></label>
+          <label class="field">Materials and tools<textarea id="materials" rows="3"></textarea></label>
+          <label class="field">Your knowledge, in order<textarea id="steps" rows="10"></textarea></label>
+          <label class="field">Precautions<textarea id="precautions" rows="3"></textarea></label>
+          <label class="field">Not yet documented<textarea id="unknowns" rows="3"></textarea><small class="hint">Honest gaps help learners more than guesses.</small></label>
+          <div class="ai-box">
+            <button id="aiEnhance" class="btn btn-secondary btn-sm" type="button"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>Try local AI enhancement (optional)</button>
+            <span id="aiStatus" class="muted small">Runs on your own computer through Ollama. Never required.</span>
+          </div>
+          <label class="check"><input id="publishConsent" type="checkbox"><span>I have reviewed this guide. I agree that it, my name and any audio I recorded may be shown to learners, and I understand I can withdraw it later.</span></label>
+          <div class="row row-wrap"><button id="approve" class="btn btn-primary btn-lg"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Approve and publish</button><button id="discard" class="btn btn-danger-ghost">Discard draft</button></div>
+        </div>
+
+        <div class="card done-card" id="complete" hidden>
+          <span class="done-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <h2>Your knowledge is now part of the library.</h2>
+          <p id="completeText" class="muted"></p>
+          <div class="row row-center"><a class="btn btn-primary" href="#library">See the library</a><button id="newSession" class="btn btn-secondary">Record another</button></div>
+        </div>
       </div>
 
-      <div class="panel hidden" id="questions">
-        <small>02 — KNOWLEDGE ELICITATION</small><h2>Let's uncover the craft behind the craft.</h2>
-        <p id="question" class="question"></p>
-        <div class="field-head"><label class="field" for="answer">YOUR ANSWER</label><button type="button" data-wispr-focus="answer">Focus for Wispr Flow</button></div>
-        <textarea id="answer" class="text-entry" rows="3" placeholder="Speak or type your answer"></textarea>
-        <small id="answerSaveState" class="save-state" aria-live="polite"></small>
-        <div class="row"><button id="answerMic" class="outline">◉ Browser dictation</button><button id="skip" class="outline">Skip</button><button id="saveAnswer" class="primary">Save answer →</button></div>
-        <small id="qstatus"></small>
+      <aside class="split-side">
+        <div class="card tip-card"><span class="eyebrow">Tips for a good recording</span>
+          <ul class="ticks">
+            <li>Find a quiet corner and speak the way you would to an apprentice.</li>
+            <li>Mention signs only you notice: colour, sound, feel, smell.</li>
+            <li>It is fine to say "I do not know". Gaps are recorded honestly.</li>
+            <li>You can pause, go back and edit any answer.</li>
+          </ul>
+        </div>
+        <div class="card tip-card tip-dark"><span class="eyebrow">Your control</span><p>Drafts are private. Nothing is published until you approve it, and you can withdraw a guide, with its audio, whenever you like.</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================ LIBRARY ============================ -->
+  <section class="view" id="library">
+    <div class="page-head"><span class="eyebrow">The knowledge library</span><h1>Wisdom, within reach.</h1><p class="lead">Every guide here was reviewed and approved by the artisan who shared it.</p></div>
+    <div class="toolbar">
+      <label class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search guides</span><input id="search" type="search" placeholder="Search by craft, material, artisan or technique" autocomplete="off"></label>
+      <div class="chips" id="chips" role="group" aria-label="Filter by craft"></div>
+    </div>
+    <div class="grid-cards" id="guides" aria-live="polite"></div>
+  </section>
+
+  <!-- ============================ GUIDE READER ============================ -->
+  <section class="view" id="guide">
+    <a class="back-link" href="#library"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back to library</a>
+    <article class="reader" id="guideBody"></article>
+  </section>
+
+  <!-- ============================ LEARN ============================ -->
+  <section class="view" id="learn">
+    <div class="page-head"><span class="eyebrow">Ask a master</span><h1>Ask. Learn. <span class="accent">From the source.</span></h1><p class="lead">Answers come only from guides that artisans have approved, and always name who shared them. If it is not documented, we will tell you.</p></div>
+    <div class="split">
+      <div class="split-main">
+        <div class="card ask-card">
+          <label class="field" for="learnerQuestion">Your question</label>
+          <div class="ask-input">
+            <textarea id="learnerQuestion" rows="3" placeholder="e.g. How do you know when the clay is ready?"></textarea>
+            <button id="learnerMic" class="icon-btn" type="button" aria-label="Speak your question"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></button>
+          </div>
+          <div class="chips chips-soft" id="suggestions" aria-label="Example questions"></div>
+          <div class="row"><button id="ask" class="btn btn-primary btn-lg">Ask <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
+        </div>
+        <div id="answerBox" class="answer-card" hidden aria-live="polite"></div>
+        <button id="speakAnswer" class="btn btn-ghost btn-sm" hidden><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>Read the answer aloud</button>
       </div>
+      <aside class="split-side">
+        <div class="card tip-card tip-dark"><span class="eyebrow">A promise of honesty</span><p>No invented traditions. KaushalKatha answers from expert-approved knowledge and says plainly when something has not been documented.</p></div>
+      </aside>
+    </div>
+  </section>
 
-      <div class="panel hidden" id="review">
-        <small>03 — ARTISAN REVIEW · UNAPPROVED DRAFT</small><h2>Your knowledge, in your words.</h2>
-        <p class="muted">Your interview answers were saved as you went. Review every field. AI suggestions are drafts, not verified craft instructions.</p>
-        <button id="aiEnhance" class="outline">✧ Try local AI enhancement (optional)</button>
-        <small id="aiStatus" class="muted">You can approve the guide without local AI. Nothing will wait on a model.</small>
-        <label class="field">GUIDE TITLE<input id="title"></label>
-        <label class="field">MATERIALS & TOOLS<textarea id="materials" rows="3"></textarea></label>
-        <label class="field">STEP-BY-STEP KNOWLEDGE<textarea id="steps" rows="7"></textarea></label>
-        <label class="field">PRECAUTIONS & COMMON MISTAKES<textarea id="precautions" rows="3"></textarea></label>
-        <label class="field">NOT YET DOCUMENTED<textarea id="unknowns" rows="2" readonly></textarea></label>
-        <button id="approve" class="primary">I have reviewed this. Approve guide ✓</button>
+  <!-- ============================ ACCOUNT ============================ -->
+  <section class="view" id="account">
+    <div class="page-head"><span class="eyebrow">Your account</span><h1>Your craft, in your name.</h1></div>
+    <div class="split">
+      <div class="split-main">
+        <div class="card profile">
+          <span class="avatar avatar-lg" id="acctAvatar" aria-hidden="true">?</span>
+          <div class="profile-text"><h2 id="acctName"></h2><p class="muted" id="acctEmail"></p></div>
+          <div class="profile-pills"><span class="pill" id="acctRole"></span><span class="pill" id="acctVerified"></span></div>
+        </div>
+        <div class="card"><h2 class="card-title">Your guides</h2><ul class="record-list" id="myRecords"></ul></div>
+        <div class="card">
+          <h2 class="card-title">Change password</h2>
+          <form id="passwordForm" class="stack">
+            <label class="field">Current password<input id="pwCurrent" type="password" autocomplete="current-password"></label>
+            <label class="field">New password<input id="pwNew" type="password" autocomplete="new-password" minlength="10"><small class="hint">At least 10 characters. Changing it signs you out on other devices.</small></label>
+            <p id="pwMsg" class="form-note" role="status"></p>
+            <div class="row"><button class="btn btn-secondary" type="submit">Update password</button></div>
+          </form>
+        </div>
       </div>
-      <div class="panel hidden" id="complete"><h2>One more piece of wisdom preserved.</h2><p id="completeText"></p><button data-go="library" class="primary">View knowledge library</button> <button id="newSession" class="outline">New session</button></div>
-    </section>
+      <aside class="split-side"><div class="card tip-card tip-dark"><span class="eyebrow">Your knowledge, your say</span><p>Only you can change or withdraw your guides. Drafts stay private until you approve them, and withdrawing a guide deletes its audio too.</p></div></aside>
+    </div>
+  </section>
 
-    <section class="view" id="library"><div class="intro"><small>THE KNOWLEDGE ARCHIVE</small><h1>Wisdom, <em>within reach.</em></h1><p>Explore the skills and techniques artisans have reviewed and chosen to share.</p></div><input id="search" class="search" placeholder="Search craft, material, technique or artisan…"><small class="approved">✓ EXPERT APPROVED ONLY</small><div id="guides" class="guides"></div></section>
+  <!-- ============================ ADMIN ============================ -->
+  <section class="view" id="admin">
+    <div class="page-head"><span class="eyebrow">Moderation</span><h1>Keep the archive trustworthy.</h1><p class="lead">Administrators see record details only, never private drafts or transcripts. Every removal is written to the audit trail.</p></div>
+    <div class="card"><h2 class="card-title">All records</h2><div class="table-wrap"><table class="grid"><thead><tr><th>Title</th><th>Craft</th><th>Owner</th><th>Status</th><th></th></tr></thead><tbody id="adminRecords"></tbody></table></div></div>
+    <div class="card"><h2 class="card-title">Recent activity</h2><div class="table-wrap"><table class="grid"><thead><tr><th>When (UTC)</th><th>Who</th><th>Action</th><th>Record</th></tr></thead><tbody id="adminAudit"></tbody></table></div></div>
+  </section>
 
-    <section class="view" id="learn">
-      <div class="intro"><small>LEARN FROM MASTERS</small><h1>Ask with curiosity.<br><em>Learn with context.</em></h1><p>Answers come from approved artisan knowledge. If something hasn't been documented, we'll say so.</p></div>
-      <div class="layout">
-        <div class="panel"><small>YOUR QUESTION</small><div class="field-head"><label class="field" for="learnerQuestion">ASK THE ARCHIVE</label><button type="button" data-wispr-focus="learnerQuestion">Focus for Wispr Flow</button></div><textarea id="learnerQuestion" class="text-entry" rows="4" placeholder="What should I do if cracks appear while drying the pot?"></textarea><div class="row"><button id="learnerMic" class="outline">◉ Browser dictation</button><button id="ask" class="primary">Ask the archive →</button></div><div id="answerBox" class="answer hidden"></div><button id="speakAnswer" class="text hidden">▶ Listen to answer</button></div>
-        <aside class="side"><small>A PROMISE OF HONESTY</small><h2>No invented traditions.</h2><p>KaushalKatha answers from expert-approved records. It does not fill gaps with guesses.</p></aside>
+  <!-- ============================ AUTH ============================ -->
+  <section class="view auth" id="auth" data-screen="login">
+    <div class="auth-form-side">
+      <a class="brand brand-auth" href="#home" aria-label="Back to KaushalKatha home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 22h20c3 8 3 16-2 24-2 3-14 3-16 0-5-8-5-16-2-24z"/><rect x="24" y="16" width="16" height="6" rx="3" class="rim"/></svg></span>
+        <span class="brand-text"><b>KaushalKatha</b><small>कौशल कथा</small></span>
+      </a>
+
+      <div class="auth-card">
+        <div class="auth-screen" data-for="login">
+          <h1>Welcome back</h1>
+          <p class="muted">Sign in to continue preserving your craft.</p>
+          <form id="loginForm" class="stack" novalidate>
+            <label class="field">Email<span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required></span></label>
+            <label class="field"><span class="label-row">Password<a href="#forgot" class="link-sm">Forgot password?</a></span><span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="pw-toggle" data-target="loginPassword" aria-label="Show password"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button></span></label>
+            <p class="form-error" id="loginError" role="alert"></p>
+            <button class="btn btn-primary btn-block btn-lg" type="submit" id="loginSubmit">Sign in</button>
+          </form>
+          <p class="auth-switch">New to KaushalKatha? <a href="#signup">Create an account</a></p>
+          <p class="guest-link">Just here to learn? <a href="#library">Browse the library</a></p>
+        </div>
+
+        <div class="auth-screen" data-for="register">
+          <h1>Create your account</h1>
+          <p class="muted">Free for artisans and learners. It takes less than a minute.</p>
+          <form id="registerForm" class="stack" novalidate>
+            <label class="field">Your name<span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><input id="regName" autocomplete="name" placeholder="Name shown on your guides" required></span></label>
+            <label class="field">Email<span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><input id="regEmail" type="email" autocomplete="email" placeholder="you@example.com" required></span></label>
+            <label class="field">Password<span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><input id="regPassword" type="password" autocomplete="new-password" placeholder="At least 10 characters" minlength="10" required><button type="button" class="pw-toggle" data-target="regPassword" aria-label="Show password"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button></span>
+              <span class="meter" id="pwMeter" aria-hidden="true"><i></i><i></i><i></i></span><small class="hint" id="pwHint">Use 10 or more characters. A short sentence works well.</small></label>
+            <p class="form-error" id="registerError" role="alert"></p>
+            <button class="btn btn-primary btn-block btn-lg" type="submit" id="registerSubmit">Create account</button>
+            <p class="fine">By creating an account you agree to share only knowledge you are comfortable publishing. You decide what is published, and you can withdraw it at any time.</p>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="#signin">Sign in</a></p>
+        </div>
+
+        <div class="auth-screen" data-for="forgot">
+          <h1>Forgot your password?</h1>
+          <p class="muted">Enter your email and we will send you a link to choose a new one.</p>
+          <form id="forgotForm" class="stack" novalidate>
+            <label class="field">Email<span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><input id="forgotEmail" type="email" autocomplete="email" placeholder="you@example.com" required></span></label>
+            <p class="form-error" id="forgotError" role="alert"></p>
+            <button class="btn btn-primary btn-block btn-lg" type="submit" id="forgotSubmit">Send reset link</button>
+          </form>
+          <p class="auth-switch"><a href="#signin">Back to sign in</a></p>
+        </div>
+
+        <div class="auth-screen auth-center" data-for="forgot-sent">
+          <span class="state-ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+          <h1>Check your inbox</h1>
+          <p class="muted" id="forgotSentText">If an account exists for that address, a reset link is on its way. It works once and expires in an hour.</p>
+          <p class="dev-note" id="devNote" hidden><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Email is not configured on this server, so the message was saved to <code>instance/outbox/</code> instead of being sent.</span></p>
+          <a class="btn btn-secondary btn-block" href="#signin">Back to sign in</a>
+        </div>
+
+        <div class="auth-screen" data-for="reset">
+          <h1>Choose a new password</h1>
+          <p class="muted">Pick something you will remember. You will be signed out everywhere else.</p>
+          <form id="resetForm" class="stack" novalidate>
+            <label class="field">New password<span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><input id="resetPassword" type="password" autocomplete="new-password" placeholder="At least 10 characters" minlength="10" required><button type="button" class="pw-toggle" data-target="resetPassword" aria-label="Show password"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button></span><span class="meter" id="resetMeter" aria-hidden="true"><i></i><i></i><i></i></span></label>
+            <label class="field">Confirm password<span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><input id="resetPassword2" type="password" autocomplete="new-password" placeholder="Type it again" required></span></label>
+            <p class="form-error" id="resetError" role="alert"></p>
+            <button class="btn btn-primary btn-block btn-lg" type="submit" id="resetSubmit">Update password</button>
+          </form>
+        </div>
+
+        <div class="auth-screen auth-center" data-for="verify">
+          <span class="state-ico" id="verifyIco"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+          <h1 id="verifyTitle">Confirming your email…</h1>
+          <p class="muted" id="verifyMsg">One moment please.</p>
+          <a class="btn btn-primary btn-block" href="#capture" id="verifyContinue" hidden>Continue</a>
+        </div>
       </div>
-    </section>
-    <footer>KAUSHALKATHA · PRESERVING KNOWLEDGE, ONE VOICE AT A TIME</footer>
-  </main>
+      <p class="auth-foot">© KaushalKatha · Preserving knowledge, one voice at a time</p>
+    </div>
 
-  <div id="modal" class="modal hidden"><div class="dialog"><button id="closeModal" class="close" aria-label="Close">×</button><small>WISPR FLOW · READY WHEN YOU ARE</small><h2>Speak straight into your craft notes.</h2><p>Flow types into the field you focus. KaushalKatha does not access Flow's audio or account.</p><ol><li><b>Choose a field.</b> Use “Focus for Wispr Flow” beside the transcript, answer or learner question.</li><li><b>Activate Flow.</b> Press the shortcut set in Wispr Flow. The text appears in the focused box.</li><li><b>Review and continue.</b> Interview answers save automatically while you dictate. Check the transcript before starting the interview.</li></ol><p class="privacy">Wispr Flow is a separate app and service. Use KaushalKatha's Record button if you also want to keep the original audio in this session.</p><a href="https://wisprflow.ai/" target="_blank" rel="noopener">Wispr Flow details ↗</a></div></div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="/static/app.js"></script>
+    <aside class="auth-art" aria-hidden="true">
+      <div class="auth-art-inner">
+        <svg viewBox="0 0 420 420" class="pot-art pot-art-sm">
+          <circle cx="210" cy="210" r="190" class="art-disc-dark"/>
+          <ellipse cx="210" cy="338" rx="104" ry="18" class="art-shadow"/>
+          <path class="pot-body" d="M138 168c-18 46-16 104 18 150 10 14 34 20 54 20s44-6 54-20c34-46 36-104 18-150z"/>
+          <path class="pot-band-a" d="M143 200h134c1 12 1 24-1 36H144c-2-12-2-24-1-36z"/>
+          <path class="pot-band-b" d="M152 262h116c-2 12-5 22-10 32H162c-5-10-8-20-10-32z"/>
+          <g class="pot-motif"><path d="M168 218l12-10 12 10-12 10z"/><path d="M204 218l12-10 12 10-12 10z"/><path d="M228 218l12-10 12 10-12 10z"/></g>
+          <ellipse cx="210" cy="168" rx="78" ry="14" class="pot-lip"/>
+          <ellipse cx="210" cy="166" rx="62" ry="9" class="pot-mouth"/>
+          <path class="pot-shine" d="M150 214c-4 26-2 52 8 78"/>
+        </svg>
+        <blockquote><p>“My grandfather taught me by showing, never by writing. If I do not record it, it ends with me.”</p><footer>The kind of words this project exists to keep</footer></blockquote>
+        <ul class="art-points">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg>Your voice, your rules</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Nothing is published without approval</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Hindi, Marathi and English</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="site-footer" id="siteFooter">
+  <div class="footer-inner">
+    <div><b>KaushalKatha</b><span>Preserving knowledge, one voice at a time.</span></div>
+    <nav aria-label="Footer"><a href="#library">Library</a><a href="#learn">Ask a master</a><a href="#capture">Share your craft</a><button type="button" id="wisprTop">Dictation tips</button></nav>
+  </div>
+</footer>
+
+<nav class="tabbar" id="tabbar" aria-label="Primary">
+  <a href="#home" data-view="home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+  <a href="#library" data-view="library"><svg class="icon" aria-hidden="true"><use href="#i-library"/></svg><span>Library</span></a>
+  <a href="#learn" data-view="learn"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg><span>Ask</span></a>
+  <a href="#capture" data-view="capture"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span>Share</span></a>
+  <a href="#account" data-view="account" id="tabAccount"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span>Account</span></a>
+</nav>
+
+<div id="modal" class="modal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="icon-btn dialog-close" id="closeModal" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <span class="eyebrow">Optional · Wispr Flow</span>
+    <h2 id="modalTitle">Speak straight into your craft notes.</h2>
+    <p class="muted">Wispr Flow is a separate dictation app. If you use it, click a text box here, then start Flow with its own keyboard shortcut. It types into the box, and your interview answers save automatically.</p>
+    <ul class="ticks">
+      <li>KaushalKatha does not receive or store Wispr audio.</li>
+      <li>Use the Record button instead if you want to keep the original audio.</li>
+      <li>Browser dictation remains available as a fallback.</li>
+    </ul>
+    <a class="btn btn-secondary" href="https://wisprflow.ai" target="_blank" rel="noopener noreferrer">Learn about Wispr Flow</a>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
 </body>
 </html>

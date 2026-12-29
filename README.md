@@ -1,29 +1,73 @@
-# KaushalKatha 3.0 — adaptive artisan interview
+# KaushalKatha 3.1 — adaptive artisan interview
 
-A warm, mobile-first Flask prototype for preserving traditional craft knowledge.
+A warm, mobile-first Flask prototype for preserving traditional craft knowledge. An artisan tells their
+story, answers a guided interview, reviews the result, and approves it. Learners then search **only
+approved** knowledge; if nothing matches, the app says it isn't documented.
 
-## What changed in 2.1
-- The artisan interview is deterministic and does not wait for an AI model.
-- Pottery, weaving, carpentry, metalworking and general-skill question sequences are built in.
-- A draft is saved as soon as the artisan starts the interview.
-- Each answer is saved to SQLite immediately before moving to the next question.
-- The artisan can skip a question without losing previous answers.
-- Review and approval remain under artisan control.
-- Learner answers search only approved guides and interview notes. If no approved record matches, the app says the information is not documented.
-- Ollama is an optional enhancement, never a dependency for the core workflow.
-- Wispr Flow remains usable by dictating into the focused transcript/answer fields. Native recording separately preserves audio.
+## Where the data lives
+- **Database: SQLite**, one file at `instance/kaushalkatha.db` (WAL mode). Tables: `knowledge` (drafts and approved guides), `users`, `auth_tokens` (confirmation and reset links, stored hashed) and `audit`.
+- **Audio** is stored as ordinary files in `instance/uploads/`, named after the record, and deleted when a guide is withdrawn or a draft discarded.
+- **Backups:** stop the app and copy the whole `instance/` folder, or run `sqlite3 instance/kaushalkatha.db ".backup backup.db"` while it is running, and copy `uploads/` too. Mounting `./instance` as a volume (as `docker-compose.yml` does) keeps data across container rebuilds.
+- **Fits:** one server, a prototype or a small community archive. **Outgrown when:** you need several app servers behind a load balancer, or heavy concurrent writing. At that point move to PostgreSQL (the queries are plain SQL and live in `app.py`) and object storage for audio.
 
-## What changed in 3.0
-- Base questions remain specific to pottery, weaving, carpentry, metalworking and other traditional skills.
-- Relevant deterministic follow-ups are selected from the artisan's latest answer, with topic tracking to avoid asking the same follow-up twice.
-- Every response is written to SQLite as it is dictated or typed, before the next question appears. Corrections update the existing answer; repeated submissions do not create duplicate notes.
-- Ollama remains optional and is used only for an explicitly requested guide enhancement. There are no paid API calls or model requirements.
-- The interface uses a restrained, warm palette, system sans-serif typography, clearer spacing, keyboard focus states and a compact mobile navigation bar.
-- Wispr Flow focused-field support is built into transcript, interview-answer and learner-question fields.
+## What changed in 3.4 (look and first impression)
+- **The first screen is the sign-in page.** A signed-out visitor who opens the site lands on it. People with a direct link (`#library`, a guide, `#learn`) still get that page, and the sign-in page offers "Browse the library" so learners are never forced to register. To make sign-in mandatory for everything, change the first line of `route()` in `static/app.js`.
+- **A calmer, related palette:** clay and ink-indigo (near-complements) plus warm paper, with saffron kept as a small accent and sage meaning "ok". Library cards use one tonal family instead of five unrelated colours.
+- **Subtle glass:** bars, cards, menus, dialogs and the sign-in card are frosted surfaces over a soft ambient glow. Text always sits on a surface that is at least 62% opaque, form fields stay almost solid, and browsers without `backdrop-filter` fall back to plain fills. The glow is a fixed layer rather than `background-attachment: fixed`, which iPhones handle badly.
+
+## What changed in 3.3 (email, polish, a new look)
+
+**Email verification and password reset**
+- New accounts get a confirmation email. Until it is confirmed the person can sign in and draft, but **cannot publish** (this is what keeps throwaway sign-ups out of the public library). Controlled by `REQUIRE_VERIFIED_EMAIL`.
+- "Forgot password?" sends a one-hour reset link. It always answers the same way, so it cannot be used to find out who has an account.
+- Links are single-use, stored only as hashes, expire (24 hours to confirm, 1 hour to reset), and a newer link replaces an older one. A weak new password does not use up the link.
+- Resetting or changing a password **signs out every other device**. Resetting also confirms the email.
+- Links in emails come from `APP_BASE_URL`, never from the request's Host header, so a forged Host header cannot poison a reset link. With real email on and no `APP_BASE_URL`, nothing is sent rather than trusting the header.
+- It uses plain SMTP, so any provider works. With no SMTP configured, each email is saved as a file in `instance/outbox/` and the app tells you so, which means the whole flow can be tried on a laptop.
+- Sending happens in the background, and a mail failure never breaks sign-up.
+
+**A new look**
+- A proper split-screen sign-in page (sign in, create account, forgot, reset, confirm-email states), a landing page, a guide reader, library with filters and loading states, a stepper through the recording flow with a live progress bar, an answer card that cites its sources, account and moderation pages, and a mobile tab bar.
+- Fonts now actually load. The old CSS named Inter but never loaded it, so everyone saw their operating system's default font. DM Sans (text) and Fraunces (headings) are now **bundled in `static/fonts/`** (SIL Open Font License; licence files included), so they work offline and nothing is requested from Google.
+- Hindi and Marathi use the device's own Devanagari font (Nirmala UI on Windows, Noto on Android and ChromeOS, Kohinoor on Apple devices). They are good fonts, but they are not bundled. To bundle one, put a `.woff2` of Noto Sans Devanagari in `static/fonts/`, add an `@font-face` for it in `style.css`, and list it in `--font-body`.
+- Accessible by default: skip link, visible focus rings, labelled controls, keyboard-friendly menus and dialogs, reduced-motion support.
+
+## What changed in 3.2 (accounts and Marathi)
+
+**Accounts and roles**
+- Email + password accounts. Passwords are hashed (scrypt) and never stored or returned in clear text; minimum 10 characters.
+- Sessions use a signed, HttpOnly, SameSite=Lax cookie that is rotated on sign-in, sign-out and password change. Set `COOKIE_SECURE=1` behind HTTPS.
+- Every state-changing request needs a CSRF token; a request without it is refused.
+- Roles: **artisan** (default) and **admin**. Artisans own their drafts and guides; only the owner can read a draft, edit it, approve it, discard it or withdraw it. Learners need no account.
+- Admins (emails in `ADMIN_EMAILS`, or `flask --app app make-admin`) see a **Moderation** page: record metadata and an audit trail, and they can remove a published guide. They cannot read private drafts or transcripts.
+- Sign-in is throttled per IP and per account, and gives the same message for a wrong password and an unknown email.
+- An audit trail records sign-ins, failed sign-ins, draft creation, approval, discarding, withdrawal and admin removals.
+- The browser-token ownership from 3.1 is gone. If this browser still holds old tokens, they are attached to your account the first time you sign in (once).
+
+**Marathi**
+- Full Marathi (Devanagari) question banks for all five crafts, Marathi follow-ups, and Marathi cue words so follow-ups trigger from Marathi answers. Learner search understands Marathi stopwords.
+- This is a **first draft**. Please have a native Marathi speaker review the wording before real use.
+
+## What changed in 3.1 (review fixes)
+
+**Privacy and consent**
+- The public library and learner endpoints never expose the raw transcript or the audio filename on disk. Only the reviewed guide, the non-empty interview answers and an audio link are public.
+- Audio is served only for **approved** guides, and it is deleted when a guide is withdrawn or a draft discarded.
+- Publishing has its own consent checkbox on the review screen (saving is not publishing). The server enforces it.
+- Audio is stored with the draft as soon as the interview starts.
+
+**Interview**
+- Questions in Hindi (Roman script), English and (3.2) Marathi. Follow-ups use the interview language, whole-word matching, no stray craft prefix.
+- The next question is derived from saved answers, so retries, edits, Back and resume are safe; the server (not the client) decides what is a follow-up.
+- Previous button, resume after reload, opt-in read-aloud, skipping an answered question no longer erases it, dictation now autosaves.
+
+**Learner answers**
+- Whole-word search with stopword removal and Hinglish/Devanagari-aware matching; unrelated questions are refused. Answers return only the relevant passages with their source.
+
+**Robustness and deployment**
+- Input validation and size limits, security headers/CSP, rate limiting, transactional answer saves, SQLite WAL, type-checked Ollama output, in-place upgrade of 3.0/3.1 databases, a working Dockerfile.
 
 ## Windows PowerShell setup
-Extract the ZIP. Open the folder containing `app.py` and `requirements.txt` in VS Code.
-
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -31,37 +75,54 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 python app.py
 ```
-
-Open http://127.0.0.1:5000
-
+Open http://127.0.0.1:5000, create an account, and you can start recording. To get the Moderation page, put your email in
+`ADMIN_EMAILS` in `.env` before you register (or run `$env:ADMIN_TARGET="you@example.com"; flask --app app make-admin`).
 If PowerShell blocks activation:
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
+`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
+
+## Docker
+```bash
+docker compose up --build
 ```
+Open http://localhost:3000 (container port 5000). Data persists in `./instance`. The image runs gunicorn with one worker
+(the rate limiter is per-process and SQLite prefers a single writer).
 
 ## Run without Ollama
-Nothing else is required. The interview, saving, review, library and source-grounded learner search work without a model or API key.
+Nothing else is required. Interview, saving, review, library and learner search need no model or API key.
 
 ## Optional Ollama enhancement
-If Ollama is installed and its local server is running, set these in `.env`:
+Uncomment these in `.env` only if Ollama is installed and running:
 ```env
 OLLAMA_BASE_URL=http://127.0.0.1:11434
 OLLAMA_MODEL=qwen3.5:4b
 OLLAMA_TIMEOUT=45
 ```
-In the review panel, click **Try local AI enhancement (optional)**. The interview never calls Ollama. This optional review action has a 48-second browser timeout; if Ollama does not respond, your saved answers remain available for manual review. No remote or paid API is used.
+On the review panel click **Try local AI enhancement (optional)**. The interview never calls Ollama. If it fails or times out, your saved answers are untouched. Nothing is sent to a remote or paid API.
 
 ## Wispr Flow dictation
-Use the **Focus for Wispr Flow** button beside the transcript, interview answer, or learner question. Then activate Wispr Flow with the shortcut configured in the Flow app and speak. Flow inserts the dictation into the focused field; interview answers autosave as text arrives and show a saved status. Corrections replace the saved text for that question. Review the text before continuing. The transcript is still saved when you start the interview.
+Use **Focus for Wispr Flow** beside the transcript, interview answer or learner question, then activate Flow with its own shortcut.
+Flow types into the focused field and interview answers autosave. KaushalKatha does not launch Flow or receive its audio.
+Use the Record button to keep the original microphone audio. Browser speech recognition remains a separate fallback.
 
-This is a focused-field integration with Wispr Flow's desktop dictation workflow. KaushalKatha does not launch Flow, receive its microphone stream, or use an undocumented endpoint. Wispr's official [developer page](https://wisprflow.ai/developers) describes dictation across apps and websites, while its official [MCP connector](https://docs.wisprflow.ai/articles/9551372685-connect-an-mcp-client-to-wispr-flow-remote-mcp-server) is for read-only meeting notes and transcripts, not dictation. Wispr Flow remains a separate app and service. Use KaushalKatha's Record button to preserve the original microphone audio locally with the session. Browser speech recognition remains available as a separate fallback.
+## Accounts, ownership and migration
+- A record belongs to the account that created it. Nobody else can read, change or withdraw it; admins can only remove published guides.
+- Upgrading from 3.0: approved guides keep working for learners but have no owner. Only an admin can remove them (Moderation page). 3.0 drafts cannot be claimed.
+- Upgrading from 3.1: drafts and guides made in a browser are attached to your account the first time you sign in on that browser.
+- Approved guides are public to anyone who can reach the server. Put the app behind HTTPS (`COOKIE_SECURE=1`) before sharing it.
+- Forgotten passwords are reset by email (see above).
 
-## Important prototype limitations
-This is a local development prototype, not a production deployment. Before collecting real artisan data at scale, add authentication, role-based access, secure media storage, database backups, consent withdrawal/deletion, audit trails, CSRF/rate limiting and community permissions. Obtain informed consent before recording or publishing traditional knowledge.
+## Known limitations
+- The Marathi (and English) question banks need review by native speakers; Marathi is brand new.
+- Anyone can register unless you set `ALLOW_REGISTRATION=0`. Email confirmation gates publishing, not browsing or drafting.
+- Email delivery has been tested against a mocked SMTP server and the local outbox, but not against a real provider from this environment. Send yourself a test registration after configuring SMTP.
+- The rate limiter is in memory and per process; use a reverse proxy or a shared store if you run several workers.
+- Browser text-to-speech reads Roman-script Hindi poorly. Learner search is keyword-based, not semantic.
+- Still needed before real artisan data at scale: encrypted/backed-up storage, community permission processes, a data-retention policy, and a security review.
+- The Docker setup has not been built in the review environment; the gunicorn entrypoint is `app:app`.
 
-## Run the checks
-From the project folder, install the requirements as above, then run:
+## Checks
 ```powershell
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -v          # 76 fast API tests
+pip install playwright; playwright install chromium
+python tests/e2e_browser.py                      # 80 real-browser checks (optional)
 ```
